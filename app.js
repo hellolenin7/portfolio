@@ -56,7 +56,7 @@ const projects=[
  ['Research','SpellMtei · Manipuri spell corrector','Published research','#6850ba','My co-authors and I built a spelling corrector for Manipuri written in Meetei Mayek. We introduced realistic spelling mistakes into clean text to train the models. On a test set of 1,012 sentences, our fine-tuned ByT5 model reduced the character error rate by 54%. One challenge remained: the models often changed text that was already correct.'],
  ['Research','Fingerprint authentication','Final year project · NIT Manipur','#176682','How can a scanner recognise the same finger when pressure causes distortion? Our team used Delaunay triangulation to turn ridge landmarks into triangles, then compared distances between their centers. I worked with Yoihenba Thoudam and Takhellambam Collin Mangang under the supervision of Dr. Yumnam Surajkanta.'],
  ['Web','Income & Expense Management','Web application','#166157','I built a website that tracks income and expenses together so users can see how much they’ve earned, spent and have left.','https://github.com/hellolenin7/Expense-Management-'],
- ['Web','Website recreations','Frontend practice','#8e495d','I rebuilt existing websites as a way to practice frontend development. Recreating a design gave me a concrete way to check the spacing, typography and layout of my own pages.'],
+ ['Web','Amazon & Flipkart recreations','Frontend practice','#8e495d','I recreated the Amazon and Flipkart storefronts to practice frontend development. I focused on how each site organizes product listings, search and navigation, then compared my layouts with the originals to refine spacing and typography.'],
  ['Playground','Tic-tac-toe','Play a round','#474eb2','Two players, one screen. Take turns placing X and O. Get three in a row to win.'],
  ['Playground','Calculator','Try it out','#815493','A small calculator for everyday arithmetic. Operations run from left to right.']
 ]
@@ -67,27 +67,28 @@ function illustration(i){
       <span>Corrected<b lang="mni-Mtei">ꯂꯩꯔꯦ</b></span>
     </span>`
   if(i===1)return '<img src="ridge-mesh.webp" alt="Fingerprint ridges with a triangular mesh connecting distinctive points">'
+  if(i===2)return '<img src="income-expenses.webp" alt="A wallet, rupee coins and a receipt beside an income and expense chart">'
+  if(i===3)return '<img src="storefronts.webp" alt="An illustrated online storefront between an Amazon parcel and a Flipkart bag">'
   const repeat=(n,f)=>Array.from({length:n},(_,j)=>f(j)).join('')
   const shapes=[
-    '<rect x="62" y="27" width="176" height="106" rx="10"/><path d="M78 95l41 -30 38 12 64 -32"/>'+repeat(7,j=>'<rect x="'+(79+j*22)+'" y="'+(101-j*5)+'" width="10" height="'+(17+j*5)+'" fill="#87f8cd" stroke="none"/>'),
-    '<rect x="55" y="30" width="155" height="92" rx="8"/><path d="M55 49h155M66 40h3m5 0h3m5 0h3"/><rect x="95" y="60" width="145" height="77" rx="8" fill="#653952"/><path d="M110 79h45m-45 12h34m-34 12h29M173 78h50v40h-50z"/>',
     '<path d="M130 20v120m40 0V20M90 60h120M90 100h120M98 29l23 22m0 -22L98 51m41 18 22 22m0 -22-22 22m40 18 22 22m0 -22-22 22" stroke-width="3"/><circle cx="190" cy="40" r="13"/><circle cx="110" cy="120" r="13"/>',
     '<rect x="105" y="15" width="90" height="130" rx="12"/><rect x="117" y="28" width="66" height="24" rx="4"/>'+repeat(12,j=>'<circle cx="'+(128+j%3*22)+'" cy="'+(68+Math.floor(j/3)*20)+'" r="5" fill="white"/>')
   ]
-  return '<svg aria-hidden="true" viewBox="0 0 300 160">'+shapes[i-2]+'</svg>'
+  return '<svg aria-hidden="true" viewBox="0 0 300 160">'+shapes[i-4]+'</svg>'
 }
 const dialog=$('dialog'),demo=$('#demo')
 const summaries=[
   'A spelling assistant for Manipuri written in Meetei Mayek. Our best model reduced character error by 54% on 1,012 test sentences.',
   'How can two scans match when pressure changes the print? Explore the geometry our team used to compare fingerprint landmarks.',
   'Track earnings and spending side by side to see how much money is left.',
-  'I recreated existing web pages to practice matching their layout, typography and spacing.',
+  'I rebuilt the Amazon and Flipkart shopping pages to practice laying out search bars, navigation menus and product grids.',
   'Share one screen, take turns and try to connect three marks before your opponent does.',
   'A pocket calculator for everyday arithmetic, with decimal input and sign switching.'
 ]
 projects.forEach(([type,name,status,color,description,repository],i)=>{
   const item=document.createElement('div')
   item.dataset.type=type
+  if(i===3)item.id='storefront-recreations'
   item.setAttribute('role','group')
   item.setAttribute('aria-roledescription','slide')
   item.setAttribute('aria-label',name)
@@ -115,7 +116,7 @@ projects.forEach(([type,name,status,color,description,repository],i)=>{
     dialog.querySelectorAll('.fp-actions,.fp-method,.fp-demo').forEach(el=>el.remove())
     $('#description').hidden=false
     dialog.querySelector('.art')?.remove()
-    if(i<2)$('#title').after(item.querySelector('.art').cloneNode(true))
+    if(i<4)$('#title').after(item.querySelector('.art').cloneNode(true))
     $('#category').textContent=status
     $('#title').textContent=name
     $('#description').textContent=description
@@ -196,9 +197,10 @@ document.addEventListener('visibilitychange',schedule)
 reduced.onchange=()=>{autoplay=!reduced.matches;layerPage();schedule()}
 filterBy($('.filters button'))
 function followLink(){
-  if(location.hash==='#income-expense-management'){
+  const target=slides.find(slide=>slide.id && '#'+slide.id===location.hash)
+  if(target){
     filterBy($('.filters button'))
-    selectSlide(slides.indexOf($('#income-expense-management')))
+    selectSlide(slides.indexOf(target))
   }
 }
 followLink()
